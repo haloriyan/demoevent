@@ -898,7 +898,7 @@ class AdminController extends Controller
             ->setFetchOrder('desc')
             ->limit($perPage, $page)
             ->setFetchFlags(true)
-            ->leaveUnread()
+            // ->leaveUnread()
             ->get();
 
             Log::info('e');
@@ -910,6 +910,7 @@ class AdminController extends Controller
 
         $messages = [];
         Log::info('f');
+        Log::info(json_encode($messagesRaw, JSON_PRETTY_PRINT));
         foreach ($messagesRaw as $msg) {
             $raw     = $msg->header->raw;
             $uid     = $msg->getUid();
@@ -948,7 +949,7 @@ class AdminController extends Controller
         return response()->json([
             'messages' => $messages,
             'can_next' => $canNext,
-        ]);
+        ], 200, [], JSON_INVALID_UTF8_SUBSTITUTE);
     }
 
     private function parseImapParts(

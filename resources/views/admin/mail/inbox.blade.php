@@ -34,10 +34,46 @@
     const LoadingArea = select("#LoadingArea");
     let MoreBtn = select("#LoadMore");
 
+    const decodeMimeHeader = (value) => {
+        if (!value || typeof value !== "string") {
+            return value;
+        }
+
+        return value.replace(
+            /=\?([^?]+)\?([BQ])\?([^?]*)\?=/gi,
+            (match, charset, encoding, data) => {
+                try {
+                    let bytes;
+
+                    if (encoding.toUpperCase() === "B") {
+                        const binary = atob(data);
+                        bytes = Uint8Array.from(binary, char => char.charCodeAt(0));
+                    } else {
+                        const binary = data
+                            .replace(/_/g, " ")
+                            .replace(/=([0-9A-F]{2})/gi, (_, hex) =>
+                                String.fromCharCode(parseInt(hex, 16))
+                            );
+
+                        bytes = Uint8Array.from(
+                            binary,
+                            char => char.charCodeAt(0)
+                        );
+                    }
+
+                    return new TextDecoder(charset).decode(bytes);
+                } catch (error) {
+                    return match;
+                }
+            }
+        ).replace(/\?==\?/, "?= =?");
+    };
     const parseFromHeader = from => {
         if (!from || typeof from !== "string") {
             return { name: null, email: null };
         }
+
+        from = decodeMimeHeader(from);
 
         const match = from.match(/^(?:"?([^"]*)"?\s)?<?([^<>]+)>?$/);
 
@@ -49,7 +85,8 @@
             name: match[1] ? match[1].trim() : null,
             email: match[2] ? match[2].trim() : null
         };
-    }
+    };
+
     function downloadAttachment(base64Data, filename, mimeType) {
         const byteCharacters = atob(base64Data);
         const byteNumbers = Array.from(byteCharacters, c => c.charCodeAt(0));
@@ -126,8 +163,8 @@
                 ${Initial(msg.headers.From)}
             </div>
             <div class="flex flex-col gap-1 grow">
-                <div class="text-xs text-slate-700 font-medium">${msg.headers.Subject}</div>
-                <div class="text-xs text-slate-500">${msg.bodies?.plain?.substr(0, 100)}...</div>
+                <div class="text-xs text-slate-700 font-medium">${decodeMimeHeader(msg.headers.Subject)}</div>
+                <div class="text-xs text-slate-500">${(msg.bodies?.plain ?? msg.bodies?.html ?? "-").substring(0, 100)}...</div>
             </div>
             <div class="text-xs text-slate-500">${parsedTimestamp.fromNow()}</div>`;
             item.addEventListener("click", () => {
