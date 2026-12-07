@@ -34,6 +34,7 @@ Route::group(['prefix' => "admin"], function () {
         Route::get('dashboard', [AdminController::class, 'dashboard'])->name('admin.dashboard');
 
         Route::group(['prefix' => "peserta"], function () {
+            Route::match(['get', 'post'], '/register/{step?}', [AdminController::class, 'register'])->name('admin.peserta.register');
             Route::post('{id}/update', [AdminController::class, 'updatePeserta'])->name('admin.peserta.update');
             Route::get('/', [AdminController::class, 'peserta'])->name('admin.peserta');
         });

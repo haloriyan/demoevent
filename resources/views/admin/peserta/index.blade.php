@@ -109,6 +109,10 @@
 
             </div>
         </div>
+
+        <a href="{{ route('admin.peserta.register') }}" class="w-12 h-12 flex items-center justify-center rounded-full border border-primary bg-primary cursor-pointer">
+            <ion-icon name="add-outline" class="text-xl text-white"></ion-icon>
+        </a>
     </div>
 
     @include('partials.flash_message')
@@ -292,6 +296,7 @@
 
 @include('admin.peserta.ConfirmTransaction')
 @include('admin.peserta.filter')
+@include('admin.peserta.create')
 @include('admin.peserta.edit')
 @include('admin.peserta.detail')
 @include('WorkshopSelector')

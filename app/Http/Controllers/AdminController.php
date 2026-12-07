@@ -1896,4 +1896,215 @@ public function callbackMidtrans(Request $request) {
     public function foHome() {
         return view('fo.home');
     }
+
+    public function register(Request $request, $step = 'detail') {
+        if (env('REGISTER') != 1) {
+            // return view('under_construction');
+        }
+        $payload = json_decode(base64_decode($request->p), true) ?? [];
+        $me = me();
+
+        if ($step == "welcome") {
+            if ($request->method() == "GET") {
+                $categories = TicketCategory::with([
+                    'tickets.category',
+                    'tickets' => function ($query) {
+                        $query->where([
+                            ['quantity', '>', 0],
+                            ['visible', true]
+                        ]);
+                    }
+                ])->get();
+                $workshops = WsCategory::with([
+                    'workshops.rundown.speakers',
+                    'workshops' => function ($query) {
+                        $query->where('quantity', '>', 0);
+                    }
+                ])
+                ->get();
+
+                return view('admin.peserta.register.welcome', [
+                    'step' => $step,
+                    'categories' => $categories,
+                    'request' => $request,
+                    'workshops' => $workshops,
+                    'payload' => $payload,
+                ]);
+            } else {
+                $tick = Ticket::where('id', $request->ticket_id);
+                $ticket = $tick->first();
+
+                $payload['ticket'] = $ticket;
+                $payload['workshops'] = json_decode($request->workshops);
+
+                return redirect()->route('admin.peserta.register', [
+                    'step' => "konfirmasi",
+                    'p' => base64_encode(json_encode($payload)),
+                ]);
+            }
+        }
+
+        if ($step == "detail") {
+            if ($request->method() == "GET") {
+                return view('admin.peserta.register.detail', [
+                    'step' => $step,
+                    'payload' => $payload,
+                    'request' => $request,
+                ]);
+            } else {
+                $email = $request->email;
+                $nik = $request->nik;
+
+                $userByEmail = User::where('email', $email)->with('transaction')->first();
+                if ($userByEmail && $userByEmail->transaction && !in_array($userByEmail->transaction->payment_status, ['CANCELLED', 'EXPIRED'])) {
+                    return redirect()->back()->withErrors([
+                        'email.unique' => "Alamat email telah digunakan. Mohon gunakan yang lain",
+                    ]);
+                }
+
+                $userByNik = User::where('nik', $nik)->with('transaction')->first();
+                if ($userByNik && $userByNik->transaction && !in_array($userByNik->transaction->payment_status, ['CANCELLED', 'EXPIRED'])) {
+                    return redirect()->back()->withErrors([
+                        'nik.unique' => "NIK telah digunakan.",
+                    ]);
+                }
+
+                $payload['nik'] = $request->nik;
+                $payload['name'] = $request->name;
+                $payload['email'] = $request->email;
+                $payload['whatsapp'] = $request->whatsapp;
+                $payload['instansi'] = $request->instansi;
+                $payload['category'] = $request->category;
+
+                return redirect()->route('admin.peserta.register', [
+                    'step' => "welcome",
+                    'p' => base64_encode(json_encode($payload)),
+                ]);
+            }
+        }
+
+        if ($step == "konfirmasi") {
+            if ($request->method() == "GET") {
+                return view('admin.peserta.register.confirm', [
+                    'step' => $step,
+                    'payload' => $payload,
+                    'request' => $request,
+                ]);
+            } else {
+                $ticketID = $payload['ticket']['id'];
+                $freePass = [
+                    'Panitia', 'Guest List', 'Undangan'
+                ];
+                $isFreePass = in_array($payload['category'], $freePass);
+
+                foreach ($payload['workshops'] ?? [] as $ws) {
+                    $work = Workshop::where('id', $ws['id']);
+                    $workshop = $work->first();
+
+                    $work->update([
+                        'count' => $workshop->count + 1,
+                        'quantity' => $workshop->quantity - 1,
+                    ]);
+                }
+
+                $user = User::firstOrCreate(
+                    [
+                        'nik' =>  $payload['nik'],
+                        'email' =>  $payload['email'],
+                        'instansi' =>  $payload['instansi'],
+                    ],
+                    [
+                        'name' =>  $payload['name'],
+                        'whatsapp' =>  $payload['whatsapp'],
+                        'password' => bcrypt("default")
+                    ]
+                );
+                
+                $names = explode(" ", $user->name);
+
+                // Create Transaction
+                $trx = Transaction::create([
+                    'user_id' => $user->id,
+                    'ticket_id' => $ticketID,
+                    'workshops' => json_encode($payload['workshops']),
+                    'payment_status' => $isFreePass ? "PAID" : "PENDING",
+                    'payment_amount' => $payload['ticket']['price'],
+                    'expired_at' => Carbon::now()->addMinutes((int)env('PAYMENT_EXPIRATION'))->format('Y-m-d H:i:s'),
+                ]);
+
+                $orderID = "PIT_" . date('Ymd') . $trx->id;
+                $emailDomain = explode("@", $user->email)[1];
+                $amount = $payload['ticket']['price'];
+                if ($emailDomain == 'pitperabdinasarelc2026.com' ) {
+                    $amount = 10000;
+                }
+
+                $trx = Transaction::where('id', $trx->id);
+                $trxToUpdate = [
+                    'invoice_number' => $orderID,
+                ];
+
+                if (!$isFreePass) {
+                    $doku = new Doku();
+                    $payment = $doku->checkout([
+                        'invoice_number' => $orderID,
+                        'amount' => $amount,
+                        'customer' => [
+                            'name' => $user->name,
+                            'email' => $user->email
+                        ]
+                    ]);
+                    $payment['order_id'] = $orderID;
+                    $trxToUpdate['payment_payload'] = json_encode($payment);
+                }
+
+                $trx->update($trxToUpdate);
+
+                $trx = $trx->with(['ticket', 'user'])
+                ->first();
+
+                $payload['transaction'] = $trx;
+
+                Ticket::where('id', $ticketID)->decrement('quantity');
+
+                // DO NOTIF
+                if (!isset($payload['disable_notif'])) {
+                    $payload['disable_notif'] = 0;
+                }
+                
+                if (env('DO_BROADCAST') == 1 && $payload['disable_notif'] != 1) {
+                    if ($isFreePass) {
+                        // Create a pdf invoice first based on `$trx` data, then attach in the `PaymentConfirmed` mailable
+
+                        Mail::to($user->email)->send(new PaymentConfirmed([
+                            'trx' => $trx
+                        ]));
+
+                        return redirect()->route('register', [
+                            'step' => "done",
+                            'p' => base64_encode(json_encode($payload)),
+                        ]);
+                    } else {
+                        Mail::to($user->email)->send(new MailOrderCreated([
+                            'user' => $user,
+                            'trx' => $trx,
+                        ]));
+
+                        return redirect(
+                            $payment['response']['payment']['url']
+                        );
+                    }
+                }
+            }
+        }
+
+        if ($step == "done") {
+            $mailDomain = explode("@", $payload['email'])[1];
+
+            return view('admin.peserta.register.done', [
+                'payload' => $payload,
+                'mailDomain' => $mailDomain,
+            ]);
+        }
+    }
 }
