@@ -354,6 +354,7 @@ class AdminController extends Controller
             'whatsapp' => $request->whatsapp,
             'nik' => $request->nik,
             'instansi' => $request->instansi,
+            'category' => $request->category,
         ]);
  
         if ($request->has('workshops')) {

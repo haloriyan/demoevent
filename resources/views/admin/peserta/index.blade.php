@@ -128,6 +128,7 @@
                     <th class="sticky top-0 backdrop-blur-md py-3 px-4 text-sm font-medium tracking-wider border-b border-slate-400">Instansi</th>
                     <th class="sticky top-0 backdrop-blur-md py-3 px-4 text-sm font-medium tracking-wider border-b border-slate-400">Email</th>
                     <th class="sticky top-0 backdrop-blur-md py-3 px-4 text-sm font-medium tracking-wider border-b border-slate-400">No. Telepon</th>
+                    <th class="sticky top-0 backdrop-blur-md py-3 px-4 text-sm font-medium tracking-wider border-b border-slate-400">Kategori</th>
                     
                     <th class="sticky top-0 backdrop-blur-md py-3 px-4 text-sm font-medium tracking-wider border-b border-slate-400">Tiket</th>
                     <th class="sticky top-0 backdrop-blur-md py-3 px-4 text-sm font-medium tracking-wider border-b border-slate-400">Status Pembayaran</th>
@@ -220,6 +221,13 @@
                         </td>
                         <td class="py-3 px-4 text-sm text-slate-600">
                             0{{ $user->whatsapp }}
+                        </td>
+                        <td class="py-3 px-4 text-sm text-slate-600">
+                            <div class="flex">
+                                <div class="p-1 px-3 rounded-full border border-primary text-primary bg-primary-transparent text-xs font-medium">
+                                    {{ $user->category }}
+                                </div>
+                            </div>
                         </td>
                         <td class="py-3 px-4 text-sm text-slate-600">
                             @if ($user->transaction->ticket->category_id != null)
@@ -431,6 +439,8 @@
         select("#EditPeserta #email").value = data.email;
         select("#EditPeserta #whatsapp").value = data.whatsapp;
         select("#EditPeserta #instansi").value = data.instansi;
+        // select("#EditPeserta #category").value = data.category;
+        select(`#EditPeserta option[value='${data.category}']`).selected = true;
 
         let qrString = btoa(JSON.stringify({
             trx_id: data.transaction.id,
@@ -616,6 +626,7 @@
         select("#DetailPeserta #whatsapp").innerHTML = data.whatsapp;
         select("#DetailPeserta #nik").innerHTML = data.nik;
         select("#DetailPeserta #created_at").innerHTML = data.created_at;
+        select("#DetailPeserta #category").innerHTML = data.category;
 
         select("#DetailPeserta #ticket_name").innerHTML = trx.ticket.name;
         select("#DetailPeserta #ticket_category").innerHTML = trx.ticket.category.name;

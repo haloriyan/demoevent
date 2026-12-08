@@ -1,3 +1,7 @@
+@php
+    $categories = ["Peserta Umum", "Undangan", "Panitia", "Guest List"];
+@endphp
+
 <div class="fixed top-0 left-0 right-0 bottom-0 bg-black bg-opacity-75 flex items-center justify-center hidden z-30" id="EditPeserta">
     <form method="POST" class="bg-white shadow-lg rounded-lg p-10 w-6/12 mobile:w-10/12 flex flex-col gap-4 mt-4">
         @csrf
@@ -8,6 +12,14 @@
 
         <div class="grid grid-cols-2 gap-6">
             <div class="flex flex-col gap-4">
+                <div class="flex items-center gap-4">
+                    <div class="text-xs text-slate-500 flex grow">Kategori</div>
+                    <select name="category" id="category" class="border rounded-lg text-sm text-slate-600 px-4 h-12 outline-none">
+                        @foreach ($categories as $cat)
+                            <option value="{{ $cat }}">{{ $cat }}</option>
+                        @endforeach
+                    </select>
+                </div>
                 <div>
                     <div class="text-xs text-slate-500 mb-2">NIK</div>
                     <input type="text" name="nik" id="nik" class="w-full h-14 px-4 border rounded-lg text-sm text-slate-600 outline-0" required>

@@ -43,6 +43,10 @@
                     <div class="text-xs text-slate-500 italic">WAKTU PENDAFTARAN</div>
                     <div class="text-slate-700 font-medium" id="created_at"></div>
                 </div>
+                <div class="flex flex-col gap-1">
+                    <div class="text-xs text-slate-500 italic">KATEGORI</div>
+                    <div class="text-slate-700 font-medium" id="category"></div>
+                </div>
             </div>
         </section>
         <section id="transaction" class="flex flex-col gap-4">
