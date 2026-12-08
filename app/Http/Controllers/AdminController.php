@@ -256,6 +256,9 @@ class AdminController extends Controller
                 $query->where('id', $request->q);
             });
         }
+        if ($request->category != "") {
+            $u = $u->where('category', 'LIKE', '%'.$request->category.'%');
+        }
 
         if ($request->ticket_id != null) {
             $filterCount += 1;
@@ -1698,7 +1701,7 @@ class AdminController extends Controller
             'message' => "Berhasil menjadikan perangkat " . $device->name . " sebagai utama",
         ]);
     }
-        public function callbackDoku(Request $request, $method = 'va') {
+    public function callbackDoku(Request $request, $method = 'va') {
         $order = (array) ($request->order ?? []);
         $invoiceNumber = $order['invoice_number'] ?? $request->invoice_number ?? $request->order_id ?? null;
 
@@ -1737,8 +1740,15 @@ class AdminController extends Controller
             'payment_status' => "PAID"
         ]);
 
+        // Create a pdf invoice first based on `$trx` data, then attach in the `PaymentConfirmed` mailable
+        $pdf = Pdf::loadView('pdf.invoice', [
+            'trx' => $trx,
+        ]);
+        $pdfData = $pdf->output();
+
         Mail::to($transaction->user->email)->send(new PaymentConfirmed([
-            'trx' => $transaction
+            'trx' => $transaction,
+            'pdfData' => $pdfData,
         ]));
 
         $device = WaDevice::where('is_primary', true)->first();
@@ -2011,11 +2021,13 @@ public function callbackMidtrans(Request $request) {
                     [
                         'nik' =>  $payload['nik'],
                         'email' =>  $payload['email'],
+                        'category' =>  $payload['category'],
                         'instansi' =>  $payload['instansi'],
                     ],
                     [
                         'name' =>  $payload['name'],
                         'whatsapp' =>  $payload['whatsapp'],
+                        'category' =>  $payload['category'],
                         'password' => bcrypt("default")
                     ]
                 );
@@ -2075,12 +2087,17 @@ public function callbackMidtrans(Request $request) {
                 if (env('DO_BROADCAST') == 1 && $payload['disable_notif'] != 1) {
                     if ($isFreePass) {
                         // Create a pdf invoice first based on `$trx` data, then attach in the `PaymentConfirmed` mailable
+                        $pdf = Pdf::loadView('pdf.invoice', [
+                            'trx' => $trx,
+                        ]);
+                        $pdfData = $pdf->output();
 
                         Mail::to($user->email)->send(new PaymentConfirmed([
-                            'trx' => $trx
+                            'trx' => $trx,
+                            'pdfData' => $pdfData,
                         ]));
 
-                        return redirect()->route('register', [
+                        return redirect()->route('admin.peserta.register', [
                             'step' => "done",
                             'p' => base64_encode(json_encode($payload)),
                         ]);
@@ -2104,6 +2121,7 @@ public function callbackMidtrans(Request $request) {
             return view('admin.peserta.register.done', [
                 'payload' => $payload,
                 'mailDomain' => $mailDomain,
+                'step' => $step,
             ]);
         }
     }

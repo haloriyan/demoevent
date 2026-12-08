@@ -2,6 +2,7 @@
     $statuses = [
         'PENDING', 'CANCELLED', 'EXPIRED', 'PAID'
     ];
+    $categories = ["Peserta Umum", "Undangan", "Panitia", "Guest List"];
 @endphp
 <div class="fixed top-0 left-0 right-0 bottom-0 bg-black bg-opacity-75 flex items-center justify-center hidden z-30" id="FilterPeserta">
     <form method="GET" class="bg-white shadow-lg rounded-lg p-10 w-5/12 mobile:w-10/12 flex flex-col gap-4 mt-4">
@@ -31,6 +32,16 @@
                 <option value="">Semua</option>
                 @foreach ($statuses as $stat)
                     <option value="{{ $stat }}" {{ $request->payment_status == $stat ? "selected='selected'" : "" }}>{{ $stat }}</option>
+                @endforeach
+            </select>
+        </div>
+
+        <div class="flex items-center gap-4">
+            <div class="text-xs text-slate-500 flex grow basis-32">Kategori</div>
+            <select name="category" id="category" class="border rounded-lg h-12 px-4 text-sm text-slate-700 font-medium cursor-pointer">
+                <option value="">Semua</option>
+                @foreach ($categories as $cat)
+                    <option value="{{ $cat }}" {{ $request->category == $cat ? "selected='selected'" : "" }}>{{ $cat }}</option>
                 @endforeach
             </select>
         </div>

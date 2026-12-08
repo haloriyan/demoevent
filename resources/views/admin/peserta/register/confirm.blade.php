@@ -14,8 +14,13 @@
 
     <div class="flex flex-col gap-6 p-8">
         <div>
-            <div class="text-xs text-slate-500 mb-2">Nama Lengkap</div>
-            <input type="text" class="w-full h-14 rounded-lg bg-slate-200 text-slate-700 text-sm px-4" value="{{ $payload['name'] }}" readonly>
+            <div class="text-xs text-slate-500 mb-2">Peserta</div>
+            <div class="flex items-center gap-4 bg-slate-200 rounded-lg">
+                <input type="text" class="w-full h-14 rounded-lg bg-slate-200 text-slate-700 text-sm px-4" value="{{ $payload['name'] }}" readonly>
+                <div class="bg-primary text-xs text-white font-medium p-2 px-3 rounded-full me-4">
+                    {{ $payload['category'] }}
+                </div>
+            </div>
         </div>
         <div>
             <div class="text-xs text-slate-500 mb-2">Nomor Induk Kependudukan</div>

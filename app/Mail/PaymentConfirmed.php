@@ -5,6 +5,7 @@ namespace App\Mail;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
+use Illuminate\Mail\Mailables\Attachment;
 use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
 use Illuminate\Queue\SerializesModels;
@@ -13,6 +14,7 @@ class PaymentConfirmed extends Mailable
 {
     use Queueable, SerializesModels;
     public $trx;
+    public $pdfData;
 
     /**
      * Create a new message instance.
@@ -20,6 +22,7 @@ class PaymentConfirmed extends Mailable
     public function __construct($props)
     {
         $this->trx = $props['trx'];
+        $this->pdfData = $props['pdfData'] ?? null;
     }
 
     /**
@@ -52,6 +55,13 @@ class PaymentConfirmed extends Mailable
      */
     public function attachments(): array
     {
-        return [];
+        $attachments = [];
+
+        if ($this->pdfData) {
+            $attachments[] = Attachment::fromData(fn () => $this->pdfData, 'invoice.pdf')
+                ->withMime('application/pdf');
+        }
+
+        return $attachments;
     }
 }

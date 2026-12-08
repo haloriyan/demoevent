@@ -36,6 +36,9 @@
         'konfirmasi' => [
             'title' => "Konfirmasi Data",
             'desc' => "Pastikan data berikut telah sesuai."
+        ],
+        'done' => [
+            'title' => "Pendaftaran Berhasil."
         ]
     ];
     $theStep = $STEPS[$step];
@@ -46,13 +49,17 @@
         <div class="flex items-center gap-4 border-b p-4 px-8">
             <div class="flex flex-col gap-[2px] grow">
                 <h2 class="text-lg text-slate-800 font-medium">{{ $theStep['title'] }}</h2>
-                <div class="text-sm text-slate-600">
-                    {{ $theStep['desc'] }}
-                </div>
+                @if (isset($theStep['desc']))
+                    <div class="text-sm text-slate-600">
+                        {{ $theStep['desc'] }}
+                    </div>
+                @endif
             </div>
-            <a href="#" class="border rounded-lg p-2 px-3 text-sm text-primary font-medium">
-                Batalkan
-            </a>
+            @if ($step != "done")
+                <a href="{{ route('admin.peserta') }}" class="border rounded-lg p-2 px-3 text-sm text-primary font-medium">
+                    Batalkan
+                </a>
+            @endif
         </div>
         <div class="flex flex-col grow gap-8">
             @if ($errors->count() > 0)
