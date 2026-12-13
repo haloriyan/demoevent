@@ -22,69 +22,73 @@
 @endsection
     
 @section('content')
-<div class="w-full h-[100vh] relative bg-[url(/images/hero.jpg)] mobile:bg-[url(/images/hero-mobile.jpg)] bg-cover bg-center">
+<div class="w-full h-[100vh] relative bg-[url(/images/frontpage.jpg)] mobile:bg-[url(/images/hero-mobile.jpg)] bg-cover bg-center">
     {{-- <div class="absolute top-0 left-0 right-0 bottom-0 flex items-center p-20 mobile:p-8 bg-gradient-to-b from-coklat-muda-transparent via-coklat-muda to-coklat-muda-gradient text-slate-800"> --}}
         <div class="absolute top-0 left-0 right-0 bottom-0 flex items-center p-20 mobile:p-8 text-white">
         <div class="flex flex-col gap-4 w-7/12 mobile:w-full">
-            <h1 class="text-[7vh] mobile:text-[4vh] font-bold">{{ env('EVENT_NAME') }}</h1>
-            <div>{{ env('EVENT_DATES') }}, {{ env('EVENT_PLACE') }}</div>
-            <div class="flex items-center gap-4 mt-4">
+            <h1 class="text-[12vh] mobile:text-[4vh] font-bold">{{ env('EVENT_NAME') }}</h1>
+            <div class="text-[3vh] font-medium">
+                {{ env('EVENT_LONG_NAME') }}
+            </div>
+            <div class="flex items-center gap-4 mt-14">
                 @if (env('REGISTER') == 1)
                     <a href="{{ route('register') }}" class="p-3 px-6 rounded-full text-sm font-medium bg-secondary text-white">
                         Daftar Sekarang
                     </a>
                 @endif
-                <a href="#" class="p-3 px-6 rounded-full text-sm font-medium border border-white text-white hover:bg-white hover:border-primary hover:text-primary" onclick="selengkapnya(event)">
-                    Selengkapnya
-                </a>
             </div>
         </div>
     </div>
 </div>
 
 <section class="p-14 bg-white mobile:p-8 px-20 mobile:px-8 flex gap-8 mobile:gap-8">
-    <div class="flex flex-col items-center gap-4 grow">
+    <div class="flex flex-col items-center gap-8 grow">
         <div class="text-xs text-slate-500 text-center">Diselenggarakan oleh</div>
         <div class="flex items-center">
-            <img src="/images/penyelenggara.png" alt="Sponsor" class="h-56 mobile:h-auto mobile:w-full">
+            <img src="/images/penyelenggara.png" alt="Sponsor" class="h-36 mobile:h-auto mobile:w-full">
         </div>
     </div>
-    <div class="flex flex-col gap-4 grow">
+    {{-- <div class="flex flex-col gap-4 grow">
         <div class="text-xs text-slate-500">Berkolaborasi dengan</div>
         <div class="flex items-center">
             <img src="/images/kolaborator.png" alt="Sponsor" class="h-56 mobile:h-auto">
         </div>
-    </div>
+    </div> --}}
 </section>
 
 <section class="p-20 mobile:p-8 flex mobile:flex-col gap-10" id="about">
-    {{-- <img src="/images/doctors.jpg" alt="dokter" class="w-5/12 mobile:w-full rounded-lg object-cover" style="border-top-right-radius: 80px;border-bottom-left-radius: 80px;"> --}}
     <div class="w-5/12 mobile:w-full flex flex-col gap-4 items-center text-center">
-        <img src="/images/ketua_panitia.jpeg" alt="Bambang Purwanto Utomo" class="w-7/12 mobile:w-10/12 rounded-lg" style="border-top-right-radius: 80px;border-bottom-left-radius: 80px;">
-        <h3 class="text-3xl text-slate-700 font-bold mt-4">Bambang Purwanto Utomo</h3>
+        <img src="/images/dr_niko.png" alt="dr. Niko Azhari Hidayat" class="w-7/12 mobile:w-10/12 rounded-lg" style="border-top-right-radius: 80px;border-bottom-left-radius: 80px;">
+        <h3 class="text-3xl text-slate-700 font-bold mt-4">Dr. dr. Niko Azhari Hidayat, Sp.BTKV., Subsp.VE(K)., FIATCVS</h3>
         <div class="text-slate-600">Ketua Panitia</div>
     </div>
     <div class="flex flex-col gap-4 basis-32 grow">
         <h3 class="text-2xl text-slate-800 font-bold flex items-center gap-4">
-            <span class="bg-coklat-muda text-primary rounded-full p-2 px-5 text-3xl">Sugeng</span> 
-            Rawuh
+            <span class="text-[#145B9D] tracking-[4px]">FOREWORD</span>
             <div></div><div></div>
-            <div class="flex grow h-[2px] bg-primary"></div>
+            <div class="flex grow h-[2px] bg-[#ED1C24]"></div>
         </h3>
         
-        <div class="text-slate-600 text-sm leading-7 mt-4">
-            Di tahun 2026,  PERABDIN bekerjasama dengan Asian Society of Abdominal Radiology (ASAR) dengan bangga akan menyelenggarakan pertemuan ilmiah Radiologi Abdomen bergengsi di tingkat Asia yaitu ASAR Educational Lecture Course yang yang dikolaborasikan dengan Pertemuan Ilmiah PERABDIN di Kota Budaya Yogyakarta. Tema yang diangkat adalah "<i>Harmonizing the knowledge, art, and wisdom in abdominal radiology</i>", harapannya kegiatan ini dapat mewujudkan suatu harmonisasi antara ilmu radiologi, ketrampilan medis, seni dan kearifan dalam mencapai ketepatan diagnosis imaging.
+        <div class="text-slate-600 mobile:text-sm leading-8 mt-4">
+            At VICE 2027, we are a team supported by dedicated vascular health experts based in Indonesia with over 13 years of experience. Our passion lies in delivering creative, strategic & integrative vascular healthcare & services that prioritizing sociohumanity & education
         </div>
-        <div class="text-slate-600 text-sm leading-7">
-            Kehadiran para pembicara dari ASAR dengan serangkaian kapasitas expert subspesialistik radiologi abdomen, akan semakin menambah nilai pada kegiatan ini. Kami mengajak seluruh teman sejawat untuk hadir dan belajar bersama di kota Yogyakarta yang sangat kaya akan keindahan alam serta nilai kebudayaan nya.
-        </div>
-        <div class="text-slate-600 text-sm leading-7 mt-4">
-            Matur nuwun, sugeng pepanggihan ing pawiwahan
+
+        <div class="h-8"></div>
+
+        <div class="grid grid-cols-3 gap-10">
+            <div class="flex flex-col gap-4">
+                <div class="text-4xl text-primary font-bold">350+</div>
+                <div class="text-sm text-slate-600">Joining VICE 2027</div>
+            </div>
+            <div class="flex flex-col gap-4">
+                <div class="text-4xl text-primary font-bold">75</div>
+                <div class="text-sm text-slate-600">Trusted by Stakeholders</div>
+            </div>
         </div>
     </div>
 </section>
 
-<section id="spakers" class="bg-primary p-20 mobile:p-8 flex flex-col gap-8">
+<section id="spakers" class="bg-primary-dark p-20 mobile:p-8 flex flex-col gap-8">
     <div class="flex items-center gap-10 text-white">
         <h3 class="text-4xl font-bold"><span class="text-coklat-muda underline">PEMBICARA</span> - INSTRUKTUR - MODERATOR</h3>
     </div>
@@ -132,11 +136,11 @@
 </section>
 
 <section id="schedules" class="p-20 mobile:p-8 flex flex-col gap-8 items-center">
-    <h3 class="text-4xl font-bold"><span class="text-secondary underline">Programs</span></h3>
+    <h3 class="text-4xl font-bold"><span class="text-primary-soft underline">Programs</span></h3>
     <div class="grid grid-cols-3 mobile:grid-cols-1 gap-10 w-full">
         @foreach ($schedules as $schedule)
             <div class="rounded-lg border">
-                <div class="p-4 bg-secondary rounded-t-lg text-white font-medium">
+                <div class="p-4 bg-primary-soft rounded-t-lg text-white font-medium">
                     <div>{{ Carbon::parse($schedule->date)->isoFormat('dddd, DD MMMM YYYY') }}</div>
                     <div class="text-xs">{{ $schedule->description }}</div>
                 </div>
@@ -209,7 +213,7 @@
 </section>
 
 <section class="p-20 mobile:p-8">
-    <div class="rounded-xl text-primary bg-gradient-to-br from-coklat-muda to-coklat-muda-gradient w-full flex flex-col gap-4 p-20 mobile:p-8">
+    <div class="rounded-xl text-white bg-primary w-full flex flex-col gap-4 p-20 mobile:p-8">
         <div class="flex mobile:flex-col items-center gap-8">
             <div class="flex flex-col gap-4 grow">
                 <h3 class="text-4xl mobile:text-xl font-bold">Ikutilah Kompetisi E-Poster</h3>
@@ -238,12 +242,15 @@
     </div>
 </section>
 
-<section class="bg-[url(/images/mariott-2.jpeg)] bg-top bg-center relative desktop:aspect-[5/2]">
-    <div class="desktop:absolute top-0 left-0 right-0 bottom-0 p-20 mobile:p-8 flex flex-col items-center justify-center">
+<section class="bg-[url(/images/hotel_banner.jpeg)] bg-top bg-center relative desktop:aspect-[5/2]">
+    <div class="desktop:absolute top-0 left-0 right-0 bottom-0 p-20 bg-black/20 mobile:p-8 flex flex-col items-center justify-center">
         <div class="p-20 mobile:p-8 rounded-xl bg-white/15 backdrop-blur-md border border-[#ccc] text-white text-center flex flex-col items-center gap-6">
-            <h3 class="text-4xl mobile:text-lg font-bold">Penawaran Eksklusif Yogyakarta Mariott Hotel untuk Peserta {{ env('EVENT_NAME') }}</h3>
+            <div class="bg-white p-4 px-10 rounded-xl">
+                <img src="/images/shangri-la.png" alt="Shangri-La Jakarta" class="h-16">
+            </div>
+            <h3 class="text-4xl mobile:text-lg font-bold">Penawaran Eksklusif Hotel Shangri-La Jakarta untuk Peserta {{ env('EVENT_NAME') }}</h3>
             <div class="text-sm mb-2">
-                Dapatkan penginapan di Yogyakarta Mariott Hotel dengan harga dan penawaran khusus untuk Peserta {{ env('EVENT_NAME') }}
+                Dapatkan penginapan di Shangri-La Jakarta dengan harga dan penawaran khusus untuk Peserta {{ env('EVENT_NAME') }}
             </div>
             <a href="{{ env('HOTEL_LINK') }}" class="p-4 px-8 rounded-full bg-secondary text-white text-sm font-bold" target="_blank">
                 Cek Ketersediaan

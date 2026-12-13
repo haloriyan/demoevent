@@ -12,7 +12,7 @@
 @endsection
     
 @section('content')
-<div class="w-full bg-coklat-muda text-primary flex flex-col gap-8 justify-end p-20 mobile:p-8 py-24">
+<div class="w-full bg-primary text-white flex flex-col gap-8 justify-end p-20 mobile:p-8 py-24">
     <div class="h-[10vh] mobile:h-[20vh]"></div>
     <h2 class="text-4xl font-bold">Kompetisi Abstrak & E-Poster</h2>
     <div class="flex items-center gap-4">

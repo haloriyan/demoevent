@@ -10,11 +10,11 @@
         tailwind.config = {!! json_encode(config('tailwind')) !!}
     </script>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
 
         div, aside, header, a, nav { transition: 0.4s; }
         body {
-            font-family: "Open Sans", sans-serif;
+            font-family: "Poppins", sans-serif;
             font-style: normal;
             font-weight: 400;
         }
@@ -31,7 +31,7 @@
 <header id="header" class="fixed top-0 left-0 right-0 h-20 px-20 mobile:px-8 flex items-center gap-4 mobile:gap-6 z-20 default">
     <div class="flex grow desktop:basis-24">
         <a href="/">
-            <img src="/images/logo.png" alt="Header logo" class="h-12 mobile:h-8" id="headerLogo">
+            <img src="/images/logos/white-short.png" alt="Header logo" class="h-12 mobile:h-8" id="headerLogo">
         </a>
     </div>
     <div class="desktop:hidden flex grow"></div>
@@ -40,19 +40,16 @@
             <div class="text-sm {{ $route == 'index' ? '' : '' }}">Beranda</div>
         </a>
         <a href="{{ route('program') }}" class="flex items-center gap-3 p-2 px-3">
-            <div class="text-sm {{ $route == 'program' ? 'text-primary' : '' }}">Program</div>
+            <div class="text-sm {{ $route == 'program' ? 'text-secondary' : '' }}">Program</div>
         </a>
         <a href="{{ route('eposter') }}" class="flex items-center gap-3 p-2 px-3">
-            <div class="text-sm {{ $route == 'eposter' ? 'text-primary' : '' }}">Kompetisi E-Poster</div>
-        </a>
-        <a href="{{ route('ramayana') }}" class="flex items-center gap-3 p-2 px-3">
-            <div class="text-sm {{ $route == 'ramayana' ? 'text-primary' : '' }}">Tiket Ramayana</div>
+            <div class="text-sm {{ $route == 'eposter' ? 'text-secondary' : '' }}">Kompetisi E-Poster</div>
         </a>
         <a href="{{ env('HOTEL_LINK') }}" class="flex items-center gap-3 p-2 px-3" target="_blank">
             <div class="text-sm">Reservasi Hotel</div>
         </a>
         <a href="{{ route('contact') }}" class="flex items-center gap-3 p-2 px-3">
-            <div class="text-sm {{ $route == 'contact' ? 'text-primary' : '' }}">Hubungi Kami</div>
+            <div class="text-sm {{ $route == 'contact' ? 'text-secondary' : '' }}">Hubungi Kami</div>
         </a>
     </div>
     <div class="flex grow desktop:basis-24 justify-end">
@@ -84,11 +81,6 @@
     <a href="{{ route('eposter') }}" class="flex items-center gap-4">
         <ion-icon name="images-outline" class="text-2xl"></ion-icon>
         <div class="text-lg flex grow">Kompetisi E-Poster</div>
-        <ion-icon name="arrow-forward-outline" class="text-xl"></ion-icon>
-    </a>
-    <a href="{{ route('ramayana') }}" class="flex items-center gap-4">
-        <ion-icon name="ticket-outline" class="text-2xl"></ion-icon>
-        <div class="text-lg flex grow">Tiket Ramayana</div>
         <ion-icon name="arrow-forward-outline" class="text-xl"></ion-icon>
     </a>
     <a href="{{ env('HOTEL_LINK') }}" class="flex items-center gap-4" target="_blank">
@@ -124,7 +116,9 @@
     }
 
     const activateHeader = () => {
+        
         if (!header.classList.contains('default')) {
+            console.log('activate');
             header.classList.add('default');
 
             header.classList.remove('top-12', 'text-white');
@@ -132,9 +126,10 @@
             mobileNav.classList.remove('top-32');
             mobileNav.classList.add('top-20');
 
-            if (theUrl.pathname === "/") {
-                headerLogo.setAttribute('src', '/images/logo.png');
-            }
+            // if (theUrl.pathname === "/") {
+            //     headerLogo.setAttribute('src', '/images/logos/rgb-short.png');
+            // }
+            headerLogo.setAttribute('src', '/images/logos/rgb-short.png');
         }
     }
     const muteHeader = () => {
@@ -146,9 +141,10 @@
             mobileNav.classList.remove('top-20');
             mobileNav.classList.add('top-32');
 
-            if (theUrl.pathname === "/") {
-                headerLogo.setAttribute('src', '/images/logo-white.png');
-            }
+            // if (theUrl.pathname === "/") {
+            //     headerLogo.setAttribute('src', '/images/logos/white-short.png');
+            // }
+            headerLogo.setAttribute('src', '/images/logos/white-short.png');
         }
     }
 

@@ -2,7 +2,7 @@
     <div class="p-20 mobile:p-8 flex mobile:flex-col gap-10">
         <div class="flex flex-col gap-2 w-5/12 mobile:w-full">
             <a href="#">
-                <img src="/images/logo.png" alt="Footer logo" class="h-16">
+                <img src="/images/logos/rgb-short.png" alt="Footer logo" class="h-16">
             </a>
             <h3 class="text-2xl text-slate-800 font-bold mt-8">{{ env('EVENT_NAME') }}</h3>
             <div class="text-sm text-slate-500">{{ env('EVENT_DATES') }}</div>
@@ -18,9 +18,6 @@
             </a>
             <a href="{{ route('eposter') }}" class="text-sm text-slate-500 hover:underline">
                 Kompetisi E-Poster
-            </a>
-            <a href="{{ route('ramayana') }}" class="text-sm text-slate-500 hover:underline">
-                Ramayana
             </a>
             <a href="{{ env('HOTEL_LINK') }}" class="text-sm text-slate-500 hover:underline" target="_blank">
                 Reservasi Hotel
