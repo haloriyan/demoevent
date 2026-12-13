@@ -34,11 +34,11 @@
                 </div>
                 <div class="text-sm text-slate-500">{{ env('EMAIL') }}</div>
             </a>
-            <a href="https://wa.me/6281234567890" class="flex items-center gap-4" target="_blank">
+            <a href="https://wa.me/{{ formatPhoneNumber(env('PHONE')) }}" class="flex items-center gap-4" target="_blank">
                 <div class="w-10 h-10 flex items-center justify-center border rounded-lg">
                     <ion-icon name="logo-whatsapp" class="text-lg text-slate-700"></ion-icon>
                 </div>
-                <div class="text-sm text-slate-500">{{ env('PHONE') }}</div>
+                <div class="text-sm text-slate-500">{{ formatPhoneNumber(env('PHONE')) }}</div>
             </a>
         </div>
     </div>

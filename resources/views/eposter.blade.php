@@ -16,7 +16,7 @@
     <div class="h-[10vh] mobile:h-[20vh]"></div>
     <h2 class="text-4xl font-bold">Kompetisi Abstrak & E-Poster</h2>
     <div class="flex items-center gap-4">
-        <a href="{{ route('submission') }}" class="p-3 px-8 rounded-full font-medium text-sm border border-secondary bg-secondary hover:bg-orange-800 hover:border-secondary text-white">
+        <a href="{{ route('submission') }}" class="p-3 px-8 rounded-full font-medium text-sm border border-secondary bg-secondary hover:bg-white hover:border-white text-white hover:text-secondary">
             KIRIM E-POSTER
         </a>
     </div>
@@ -100,7 +100,7 @@
 </section>
 
 <section class="p-20 mobile:p-8 bg-slate-100">
-    <div class="rounded-xl text-primary bg-alpha w-full flex flex-col gap-8 p-20 mobile:p-8">
+    <div class="rounded-xl text-white bg-primary w-full flex flex-col gap-8 p-20 mobile:p-8">
         <div class="flex mobile:flex-col items-center gap-8">
             <div class="flex flex-col gap-4 grow">
                 <h3 class="text-4xl mobile:text-xl font-bold">Tulis Karya Ilmiah dan Buat Poster</h3>

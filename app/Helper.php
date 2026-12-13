@@ -34,6 +34,24 @@ function send_wa($to, $message, $image = null) {
 
 	return $response->json();
 }
+function formatPhoneNumber($number, $format = null)
+{
+    // Remove non-numeric characters
+    $number = preg_replace('/\D/', '', (string) $number);
+
+    // WhatsApp format: country code + number
+    if (is_int($format) || ctype_digit((string) $format)) {
+        $countryCode = (string) $format;
+
+        // Remove leading zero
+        $number = ltrim($number, '0');
+
+        return $countryCode . $number;
+    }
+
+    // Display format: 0851-5977-2902
+    return preg_replace('/^(\d{4})(\d{4})(\d+)$/', '$1-$2-$3', $number);
+}
 function nullify($value) {
 	return $value === "null" ? null : $value;
 }
