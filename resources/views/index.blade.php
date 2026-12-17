@@ -55,6 +55,14 @@
         </div>
     </div> --}}
 </section>
+<section class="p-14 bg-white mobile:p-8 px-20 mobile:px-8 flex gap-8 mobile:gap-8">
+    <div class="flex flex-col items-center gap-8 grow">
+        <div class="text-xs text-slate-500 text-center">Event Organizer</div>
+        <div class="flex items-center">
+            <img src="/images/logo-scd.png" alt="EO" class="h-36 mobile:h-auto mobile:w-full">
+        </div>
+    </div>
+</section>
 
 <section class="p-20 mobile:p-8 flex mobile:flex-col gap-10" id="about">
     <div class="w-5/12 mobile:w-full flex flex-col gap-4 items-center text-center">
